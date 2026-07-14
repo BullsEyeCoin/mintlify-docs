@@ -1,47 +1,136 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Quickstart: Buy BEYE and Take Your First Jackpot Shot"
+sidebarTitle: "Quickstart"
+description: "Set up a Robinhood Chain wallet, fund it with ETH, buy BEYE above the qualifying floor, and let Chainlink VRF resolve your first jackpot draw automatically."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+This quickstart guide walks you through everything you need to go from zero to your first Bulls Eye jackpot shot. By the end, you'll have a Robinhood Chain wallet, ETH to fund your buy, BEYE in your wallet, and an active draw running on-chain — all without any manual claiming or extra steps on your part.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+<Note>
+  The minimum qualifying buy is **0.01 ETH**. Buys below this threshold still receive BEYE tokens and contribute to the vault through the buy tax, but they do not trigger a jackpot draw. Make sure your buy meets or exceeds 0.01 ETH in a single transaction to earn your shot.
+</Note>
 
 ## Prerequisites
 
-Before you begin, you must have:
+Before you start, make sure you have:
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
+- A self-custody crypto wallet that supports custom EVM networks (MetaMask, Rabby, or equivalent)
+- Enough ETH to cover your buy plus gas fees — at minimum slightly above 0.01 ETH to account for gas
+- Access to a decentralized exchange on Robinhood Chain where BEYE is listed
 
-## Get started
+---
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Set up a compatible wallet on Robinhood Chain">
+    Bulls Eye lives on **Robinhood Chain**, an EVM-compatible network. You need a wallet configured to connect to it.
 
-    ```bash
-    npm install your-package
-    ```
+    **If you're using MetaMask:**
+
+    1. Open MetaMask and click the network selector at the top of the extension.
+    2. Click **Add network** → **Add a network manually**.
+    3. Enter the Robinhood Chain network details (network name, RPC URL, chain ID, currency symbol, and block explorer URL). These are available on the official Robinhood Chain documentation or Chainlist.
+    4. Save and switch to Robinhood Chain.
+
+    **If you're using Rabby or another EVM wallet:**
+
+    Follow the same process — locate the custom network settings and input the Robinhood Chain parameters. Rabby often auto-detects EVM networks, so it may prompt you when you visit a Robinhood Chain dApp.
+
+    Once your wallet is connected to Robinhood Chain, your address is the same as your Ethereum address — no new seed phrase needed.
+
+    <Tip>
+      Use a wallet you have sole control over. Payouts from Bulls Eye go directly to the wallet that made the qualifying buy. If you buy from an exchange wallet or a custodial address, you won't be able to receive the ETH payout.
+    </Tip>
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
 
-    ```bash
-    your-cli init
-    ```
+  <Step title="Get ETH on Robinhood Chain">
+    You need native ETH on Robinhood Chain to buy BEYE and pay for gas. There are a few ways to get it:
+
+    **Bridge from Ethereum mainnet:**
+    Use the official Robinhood Chain bridge or a supported third-party bridge to move ETH from Ethereum mainnet to Robinhood Chain. Bridge transactions typically take a few minutes to confirm. Make sure you're bridging to the correct chain and that you retain a small amount of ETH on mainnet if you need to pay for the bridge transaction itself.
+
+    **Buy directly on Robinhood Chain:**
+    Some on-ramp providers support purchasing ETH directly onto Robinhood Chain using a debit card or bank transfer. Check if your preferred on-ramp (Transak, Banxa, or similar) supports Robinhood Chain as a destination network.
+
+    **Receive from another wallet:**
+    If you already hold ETH on Robinhood Chain in a different wallet, simply send it to your new wallet address on the same network. No bridging needed for same-network transfers.
+
+    Once your wallet shows an ETH balance on Robinhood Chain, you're ready to buy.
+
+    <Note>
+      Always keep a small buffer of ETH beyond your intended buy amount to cover gas fees. A buy of exactly 0.01 ETH may fall fractionally short of the qualifying floor after gas is accounted for. Aim for at least 0.011–0.015 ETH in your wallet before attempting a 0.01 ETH buy.
+    </Note>
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash
-    your-cli start
-    ```
+  <Step title="Buy BEYE — spend at least 0.01 ETH to qualify">
+    With your wallet connected to Robinhood Chain and ETH in hand, head to the decentralized exchange where BEYE is listed.
+
+    1. **Connect your wallet** to the DEX. Confirm you're on Robinhood Chain — the network name should appear in your wallet and on the DEX interface.
+    2. **Find the BEYE pair.** Search for BEYE by token address to avoid counterfeit tokens. The official contract address is listed on the Bulls Eye website and verified on the Robinhood Chain block explorer.
+    3. **Set your buy amount.** Enter the amount of ETH you want to spend. The qualifying floor is **0.01 ETH** — spend at least this much in a single swap to earn a jackpot draw.
+    4. **Set slippage.** Because of the 5% buy tax, set your slippage tolerance to at least **6%** (5% tax plus a small buffer for price movement). Setting it too low will cause your transaction to revert.
+    5. **Confirm the swap.** Review the transaction details — ETH in, BEYE out, tax applied — then confirm in your wallet. Wait for the transaction to be included in a block.
+
+    Once the transaction confirms, BEYE will appear in your wallet. You may need to add the BEYE contract address as a custom token in MetaMask or Rabby before it shows up in your token list.
+
+    <Tip>
+      If you want meaningfully better odds, consider a larger buy. Weighted odds scale with buy size — a 0.1 ETH buy doesn't just give you 10× more BEYE, it also gives you substantially better chances in the draw.
+    </Tip>
+  </Step>
+
+  <Step title="Your shot is automatic — Chainlink VRF resolves the draw">
+    Once your qualifying buy is confirmed on-chain, the jackpot draw runs automatically. You don't need to click anything, submit a claim, or stay on the page.
+
+    Here's what happens behind the scenes:
+
+    1. The Bulls Eye contract detects your qualifying buy and registers your weighted odds.
+    2. The contract sends a request to **Chainlink VRF** for a provably fair random number.
+    3. Chainlink VRF generates the random number off-chain and returns it to the contract along with a cryptographic proof.
+    4. The contract verifies the proof and applies the random result to your odds.
+    5. If you win: the contract instantly sends **50% of the current vault balance** in native ETH to your wallet. No claim needed.
+    6. If you don't win this time: the draw closes, your BEYE stays in your wallet, and the vault continues to grow. Your next qualifying buy starts a fresh draw.
+
+    The entire process from confirmed buy to draw resolution typically takes the time required for Chainlink VRF to fulfill the request — usually within a few blocks.
+
+    <Note>
+      You don't have to watch or wait. If you win, the ETH arrives in your wallet automatically. You can check your wallet balance or the block explorer after a few minutes to see the outcome.
+    </Note>
+  </Step>
+
+  <Step title="Check your results">
+    There are three ways to confirm whether you won:
+
+    **Check your wallet balance.**
+    Open your wallet on Robinhood Chain and look at your ETH balance. If it's higher than expected, you won. Jackpot payouts appear as a standard ETH incoming transfer from the Bulls Eye contract.
+
+    **Check the Telegram bot.**
+    Bulls Eye has an official Telegram announcement bot that posts every jackpot win in real time — including the winner wallet address and the payout amount. If your wallet address appears in a recent win post, you hit the jackpot.
+
+    **Check the block explorer.**
+    Go to the Robinhood Chain block explorer and search your wallet address. Look for an incoming ETH transaction from the Bulls Eye contract after your buy transaction. You can also look up your original buy transaction hash and trace the VRF fulfillment associated with it to see the draw result and proof.
+
+    <Tip>
+      Bookmark your wallet on the Robinhood Chain block explorer. It's the fastest way to check your incoming transactions and verify any jackpot payouts without relying on any third-party interface.
+    </Tip>
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+---
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+## What's Next
+
+You've taken your first shot. Here's where to go from here:
+
+<CardGroup cols={2}>
+  <Card title="How It Works" icon="gears" href="/how-it-works">
+    Dive deep into weighted odds, Chainlink VRF, the 50% vault rule, and everything else that makes the jackpot tick.
+  </Card>
+  <Card title="On-Chain Verification" icon="magnifying-glass" href="/on-chain-verification">
+    Learn how to verify your draw result, the VRF proof, and the vault state directly on the block explorer.
+  </Card>
+  <Card title="Tokenomics" icon="chart-pie" href="/tokenomics">
+    Understand the full supply breakdown, tax allocation, and how the vault grows between jackpot wins.
+  </Card>
+  <Card title="FAQ" icon="circle-question" href="/faq">
+    Quick answers to common questions about qualifying buys, odds, payouts, taxes, and wallet setup.
+  </Card>
+</CardGroup>

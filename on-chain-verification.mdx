@@ -1,0 +1,127 @@
+---
+title: "On-Chain Verification: Audit Every BEYE Jackpot"
+sidebarTitle: "Verification"
+description: "Learn how to independently verify Bulls Eye buys, vault funding, jackpot draws, and winner payouts directly on Robinhood Chain — no trust required."
+---
+
+Bulls Eye is built on a simple principle: you should never have to take anyone's word for what happened. Every buy, every draw, every winner payout, and every change to the jackpot vault leaves a permanent record on Robinhood Chain. This page explains what you can verify, how to do it, and why the block explorer — not the Telegram bot — is the authoritative source of truth for every event in the game.
+
+## What You Can Verify
+
+Before walking through the steps, here is the full scope of what is verifiable on-chain:
+
+- **Taxed buys and sells** — every transaction that triggers the 5% buy or sell tax is recorded with the exact amounts
+- **Vault funding activity** — how much ETH has flowed into the vault from buy taxes over time
+- **Qualifying jackpot attempts** — every buy at or above the 0.01 ETH floor that entered a draw, including the buyer's address and buy size
+- **Winner payouts** — every jackpot win, the winner's address, and the exact ETH amount transferred to them
+- **Live jackpot state** — the current vault balance and the 50% jackpot amount available to the next winner
+
+<Tip>
+  You don't need any special tools beyond a block explorer. All of this data
+  lives in standard transaction logs and contract state on Robinhood Chain.
+</Tip>
+
+---
+
+## How to Verify Bulls Eye Activity
+
+<Steps>
+  <Step title="Open the block explorer for Robinhood Chain">
+    Navigate to the Robinhood Chain block explorer. This is your window into every
+    transaction on the network. You'll use the contract address for Bulls Eye and
+    the BEYE token to look up activity directly.
+  </Step>
+
+  <Step title="Look up the BEYE token contract">
+    Paste the BEYE contract address into the search bar. The contract page shows
+    you the full transaction history — every buy, sell, and internal call. From
+    here you can confirm that taxed transactions are executing exactly as described.
+
+    <Tip>
+      Filter the transaction list by "Token Transfers" to zero in on buy and sell
+      events. Each transfer record shows the wallet, the amount, and the block
+      timestamp.
+    </Tip>
+  </Step>
+
+  <Step title="Identify qualifying jackpot attempts">
+    Qualifying buys — those at or above the 0.01 ETH minimum — trigger a call to
+    the jackpot draw logic. Look for internal transactions or event logs tied to
+    buy transactions that show a draw being requested. A Chainlink VRF request is
+    initiated on qualifying buys, and that request is also visible in the logs.
+
+    <Tip>
+      The Chainlink VRF request transaction and the fulfillment callback are two
+      separate on-chain events. Both are visible. The request shows the draw was
+      initiated; the fulfillment shows the random number that determined the outcome.
+    </Tip>
+  </Step>
+
+  <Step title="Confirm the draw outcome">
+    Once Chainlink VRF fulfills the randomness request, the contract resolves the
+    draw. If the buy wins, an ETH transfer to the winner's wallet is triggered in
+    the same fulfillment transaction. You can read the logs of the fulfillment
+    transaction to confirm:
+
+    - The random value that was returned
+    - Whether the outcome crossed the win threshold for that buy size
+    - Whether a payout transaction was executed
+  </Step>
+
+  <Step title="Verify winner payouts">
+    Winner payouts are native ETH transfers — not ERC-20 token movements. Look for
+    outbound ETH transfers from the vault contract to a wallet address in the same
+    block as the VRF fulfillment. The amount will equal 50% of the vault balance
+    at the time of the draw.
+  </Step>
+
+  <Step title="Check live jackpot state">
+    You can read the current vault balance and the live jackpot amount at any time
+    by calling the contract's read functions on the block explorer. No wallet
+    connection is required — these are public view functions. The jackpot is always
+    exactly 50% of the vault balance, so you can cross-check the displayed figure
+    against the raw vault balance yourself.
+  </Step>
+</Steps>
+
+---
+
+## The Bot vs. The Chain
+
+The Bulls Eye Telegram bot is a real-time scoreboard. It reads on-chain events and posts them to the group in a human-readable format — who took a shot, whether it hit, how big the jackpot is now, and a link to verify the transaction.
+
+The bot is fast and convenient. It is not the source of truth.
+
+| | Telegram Bot | Robinhood Chain |
+|---|---|---|
+| **Speed** | Real-time, seconds after the block | Requires you to look it up |
+| **Authority** | Reflects on-chain events | Is the on-chain event |
+| **Reliability** | Bot could be offline or delayed | Always available |
+| **Verification** | Shows you the summary | Shows you the raw proof |
+
+<Note>
+  Every result the bot posts should correspond to an on-chain transaction. If a
+  bot post includes a verification link, that link takes you directly to the
+  transaction on the block explorer. If no link is included, you can always find
+  the transaction yourself using the contract address and the approximate
+  timestamp of the post.
+</Note>
+
+---
+
+## Why Transparency Matters
+
+A jackpot game that you cannot verify is just a number on a screen. Bulls Eye is designed so that the skeptical participant — the one who wants receipts before they believe anything — can find every answer themselves without asking the team.
+
+- **Did that buy really qualify?** Check the transaction for the qualifying floor logic.
+- **Was that draw actually random?** Read the Chainlink VRF fulfillment log.
+- **Did the winner actually get paid?** Find the outbound ETH transfer.
+- **Is the jackpot amount accurate?** Read the vault contract state directly.
+
+<Tip>
+  Bookmark the BEYE contract address on the block explorer. Over time you'll
+  build a clear picture of vault growth, draw frequency, and payout history —
+  all from primary sources with no intermediary.
+</Tip>
+
+None of this requires trusting the team. The chain confirms it or it didn't happen.

@@ -1,0 +1,112 @@
+---
+title: "Bulls Eye Security: Controls, Caps & Safeguards"
+sidebarTitle: "Security"
+description: "A transparent breakdown of what the Bulls Eye owner can and cannot do, how the vault is protected, and why hard caps are enforced in the smart contract."
+---
+
+Bulls Eye is designed to be an honest game — which means being upfront about who holds what controls, what limits exist in the smart contract itself, and why certain administrative levers were kept rather than renounced. This page covers every owner permission, every hard cap, and every vault safeguard so you can evaluate the project on facts rather than promises.
+
+## Owner Controls: What the Team Can Do
+
+Bulls Eye is not a fake-renounced project. The owner retains a targeted set of controls because launch conditions can shift quickly and the game needs to stay balanced. Here is exactly what those controls are.
+
+### Tax Rates
+
+The owner can raise or lower the buy tax and sell tax at any time — but only within the limits enforced by the smart contract. Both taxes are hard-capped at **10%** in the contract code. No transaction can configure a higher rate regardless of who calls it.
+
+<Warning>
+  The owner **can** adjust tax rates without notice. The 10% ceiling is enforced
+  by the contract, but taxes could be moved to any value at or below that cap at
+  any time. Watch the contract for `setTaxes` or equivalent calls if this matters
+  to you.
+</Warning>
+
+### Qualifying Buy Floor
+
+The owner can move the minimum ETH amount required for a buy to count as a qualifying jackpot entry. The starting floor is **0.01 ETH**. This setting exists so the team can respond if micro-buys are flooding the draw or if the floor becomes unreasonably high relative to the token price over time.
+
+### Jackpot Odds Settings
+
+The owner can adjust the parameters that govern how buy size maps to jackpot odds. Bigger buys always get better odds by design — the owner can tune the slope and ceiling of that curve to keep the game engaging as market conditions change.
+
+### Router and Randomness Configuration
+
+The owner can update the swap router address and the Chainlink VRF randomness configuration. This allows the team to respond to DEX migrations or Chainlink infrastructure changes without redeploying the entire contract.
+
+### ERC-20 Token Rescue
+
+If someone accidentally sends an unrelated ERC-20 token to the Bulls Eye contracts, the owner can recover and return those tokens. This function cannot be used on BEYE itself or on native ETH held in the jackpot vault — it applies only to foreign tokens that have no business being there.
+
+<Note>
+  Token rescue applies **only** to ERC-20 tokens unrelated to the project. The
+  owner cannot use this function to drain the jackpot vault or touch BEYE
+  balances held by the contract for protocol purposes.
+</Note>
+
+---
+
+## Vault Safeguards
+
+The jackpot vault holds live ETH waiting to be paid out to winners. It is not a free-access wallet. Two layers of protection govern any emergency withdrawal scenario.
+
+### Shutdown Required First
+
+Before any emergency native ETH withdrawal can be initiated, the contract must first be put into a shutdown state. This is a deliberate gate — the vault cannot be touched in normal operating conditions by simply calling a withdrawal function.
+
+### Time Delay Before Funds Move
+
+Even after a shutdown is initiated, a time delay must pass before funds can actually move. This delay exists to give the community time to observe that a shutdown has been triggered and to react before any ETH leaves the vault.
+
+<Warning>
+  Emergency vault withdrawal is a real capability. It requires two steps —
+  shutdown and a time delay — but it does exist. If you see a shutdown event
+  emitted on-chain, that is the signal to pay attention. The delay is your
+  window.
+</Warning>
+
+### Why These Safeguards Exist
+
+The emergency path is not there so the team can exit. It is there in case the contract encounters a state where jackpot payouts cannot process normally and funds would otherwise be permanently locked. The two-step design makes it a deliberate, observable action rather than a silent sweep.
+
+---
+
+## Hard Caps in the Smart Contract
+
+The following limits are enforced at the contract level. They cannot be overridden by the owner or anyone else:
+
+| Parameter | Hard Cap |
+|---|---|
+| Buy tax | 10% maximum |
+| Sell tax | 10% maximum |
+| Jackpot share of vault | 50% always |
+
+The 50% jackpot rule means the live jackpot is always exactly half of the vault balance. The owner cannot configure it to zero or to 100% — the split is fixed in the contract.
+
+---
+
+## Locked Positions
+
+**Liquidity Pool:** The LP is locked. You can verify the lock on-chain or through the relevant LP locker dashboard.
+
+**Team Allocation:** The team allocation is locked. Tokens designated for the team cannot be freely moved during the lock period.
+
+<Note>
+  LP locks and team allocation locks have specific durations. Check the lock
+  details on-chain to confirm the exact unlock timeline before making any
+  decisions based on lock status.
+</Note>
+
+---
+
+## The Public Trust Model
+
+Every admin action the owner takes is a transaction on Robinhood Chain. That means every tax change, every floor adjustment, every odds tweak, every router update emits an on-chain event you can look up yourself. The team cannot quietly make changes and pretend they didn't happen — the block explorer is the permanent record.
+
+<Note>
+  You do not have to take the team's word for anything described on this page.
+  Pull the contract on the block explorer, read the current settings, and watch
+  for admin transactions if you want to stay informed. The chain is the source
+  of truth.
+</Note>
+
+The controls listed here exist because a live game with real ETH at stake needs to be tunable. A jackpot hitting every block, or never hitting at all, breaks the experience for everyone. The caps and the vault safeguards are the structural check on those controls. Together, they define what is genuinely fixed and what remains adjustable — and now you know exactly which is which.

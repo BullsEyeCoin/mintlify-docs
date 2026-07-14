@@ -1,0 +1,186 @@
+---
+title: "Bulls Eye FAQ: BEYE Jackpot Questions Answered"
+sidebarTitle: "FAQ"
+description: "Every common question about Bulls Eye answered — token basics, jackpot mechanics, taxes, Chainlink VRF fairness, locked LP, and what you can verify on-chain."
+---
+
+Bulls Eye combines a buy-to-play jackpot with a straightforward token structure on Robinhood Chain. Whether you're figuring out how to take your first shot, trying to understand how taxes work, or want to know exactly what the team can and cannot do, this page covers it. Every answer is direct and complete — no filler, no vague promises.
+
+---
+
+## The Basics
+
+<AccordionGroup>
+  <Accordion title="What is Bulls Eye?">
+    Bulls Eye (BEYE) is a buy-to-play jackpot token on Robinhood Chain. Every
+    qualifying buy automatically enters you into a jackpot draw powered by
+    Chainlink VRF. If your draw wins, you receive native ETH — not tokens —
+    sent instantly to your wallet. The larger your buy, the better your odds.
+    The jackpot is always 50% of the vault balance, funded continuously by buy
+    taxes. Everything is verifiable on Robinhood Chain.
+  </Accordion>
+
+  <Accordion title="What is the ticker and which chain?">
+    The ticker is **BEYE**. Bulls Eye is deployed on **Robinhood Chain**. Make
+    sure you're connected to Robinhood Chain when buying, selling, or checking
+    the contract — other networks will not show the correct token.
+  </Accordion>
+
+  <Accordion title="What is the total supply?">
+    The total supply is **1,000,000,000 BEYE** (one billion tokens). This is
+    fixed at deployment and cannot be changed.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Playing the Jackpot
+
+<AccordionGroup>
+  <Accordion title="How do I take a shot at the jackpot?">
+    Buy BEYE on Robinhood Chain with at least the qualifying minimum (0.01 ETH).
+    The moment your buy transaction confirms on-chain, the contract automatically
+    submits a Chainlink VRF randomness request on your behalf. You don't need to
+    click anything extra or interact with a separate UI — the draw is triggered
+    by the buy itself.
+
+    Once Chainlink VRF fulfills the request (usually within the same block or
+    shortly after), the contract resolves the draw. If you win, native ETH is
+    sent to your wallet in the same transaction. If you miss, the vault grows for
+    the next attempt.
+  </Accordion>
+
+  <Accordion title="What is the minimum qualifying buy?">
+    The starting minimum is **0.01 ETH**. Buys below this floor are processed
+    normally as token purchases but do not enter a jackpot draw. The owner can
+    adjust this floor over time to keep the game balanced as ETH price and market
+    conditions change.
+  </Accordion>
+
+  <Accordion title="Do bigger buys get better odds?">
+    Yes. Bulls Eye uses a weighted odds system where larger buys receive a
+    proportionally better chance of winning the jackpot. This means a 0.10 ETH
+    buy has meaningfully better odds than a 0.01 ETH buy. The exact curve is
+    set in the contract and can be tuned by the owner within configured limits.
+    You can always verify the current odds parameters by reading the contract
+    directly on the block explorer.
+  </Accordion>
+
+  <Accordion title="Can sells trigger jackpot entries?">
+    No. Only buys can take a shot at the jackpot. Sell transactions are taxed at
+    5% but do not trigger a draw — that tax goes to the vault to fund future
+    jackpots. The jackpot entry mechanic is buy-side only by design.
+  </Accordion>
+
+  <Accordion title="How are winners paid?">
+    Winners receive **native ETH** sent directly to their wallet. Not BEYE tokens
+    — actual ETH from the jackpot vault. The payout happens in the same
+    transaction as the Chainlink VRF fulfillment, so there is no claim step and
+    no waiting period. The ETH is in your wallet by the time the transaction
+    confirms. You can verify any payout by looking up the winning transaction on
+    the Robinhood Chain block explorer.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Jackpot Mechanics
+
+<AccordionGroup>
+  <Accordion title="How is the jackpot funded?">
+    Every qualifying buy carries a **5% buy tax**, split as follows:
+
+    - **4%** goes directly to the jackpot vault
+    - **1%** goes to a secondary vault reserve
+
+    Sell taxes (also 5%) are routed to the vault as well. This means every buy
+    and every sell continuously adds ETH to the vault, keeping the jackpot
+    growing between wins.
+  </Accordion>
+
+  <Accordion title="Why is only 50% of the vault live as jackpot?">
+    The live jackpot is always exactly 50% of the vault balance. The other 50%
+    stays in reserve. This design prevents the vault from being fully depleted by
+    a single win — after every jackpot is paid out, the remaining reserve becomes
+    the new base, and the 50% jackpot recalculates from that. The game can always
+    continue after a win without needing a vault rebuild from zero.
+  </Accordion>
+
+  <Accordion title="How does Chainlink VRF ensure fairness?">
+    Chainlink VRF (Verifiable Random Function) generates provably random numbers
+    on-chain. When your qualifying buy triggers a draw, the contract sends a
+    randomness request to Chainlink. Chainlink returns a random value along with
+    a cryptographic proof that the number was generated fairly and was not
+    manipulated by anyone — not the team, not the validators, not Chainlink
+    itself.
+
+    The contract uses that random value to determine whether your buy wins based
+    on your odds tier. The entire process — the request, the random value, the
+    proof, and the draw resolution — is recorded on-chain and can be independently
+    verified by anyone on the block explorer. There is no off-chain component to
+    the randomness.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Taxes & Token Economics
+
+<AccordionGroup>
+  <Accordion title="What are the buy and sell taxes?">
+    Both the buy tax and the sell tax are set at **5%** at launch.
+
+    The buy tax is split:
+    - **4%** to the jackpot vault
+    - **1%** to the vault reserve
+
+    The sell tax goes entirely to the vault. Both taxes are owner-adjustable but
+    are hard-capped at **10%** in the smart contract — neither can ever exceed
+    that ceiling regardless of who calls the function.
+  </Accordion>
+
+  <Accordion title="Can the taxes be changed?">
+    Yes, within limits. The owner can adjust buy and sell taxes at any time, but
+    the smart contract enforces a **hard cap of 10%** on both. The owner cannot
+    set either tax above 10% — the contract will reject the call. Taxes can also
+    be lowered at any point. Any tax change is an on-chain transaction visible on
+    the block explorer.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Security & Trust
+
+<AccordionGroup>
+  <Accordion title="Is the LP locked?">
+    Yes. The liquidity pool is locked. You can verify the lock directly on-chain
+    or through the LP locker platform used at launch. Check the lock details for
+    the specific unlock date before drawing any conclusions about lock duration.
+  </Accordion>
+
+  <Accordion title="Is the team allocation locked?">
+    Yes. The team's token allocation is locked and cannot be freely moved during
+    the lock period. As with the LP lock, verify the specifics on-chain to confirm
+    the exact unlock timeline.
+  </Accordion>
+
+  <Accordion title="What can I verify on-chain?">
+    You can independently verify the following without trusting anyone:
+
+    - **Taxed buys and sells** — every transaction and the tax amounts applied
+    - **Vault funding activity** — how ETH has accumulated in the vault over time
+    - **Qualifying jackpot attempts** — every draw entry, including wallet address and buy size
+    - **Chainlink VRF requests and fulfillments** — the randomness request and the cryptographic proof
+    - **Draw outcomes** — whether each draw won or lost based on the returned random value
+    - **Winner payouts** — the ETH transfer to the winner's wallet in the fulfillment transaction
+    - **Live jackpot state** — current vault balance and 50% jackpot amount via public view functions
+    - **Tax settings** — current buy and sell tax rates set in the contract
+    - **LP lock status** — via the locker contract
+    - **Admin transactions** — any owner-initiated changes to tax rates, qualifying floor, or odds settings
+
+    All of this is accessible through the Robinhood Chain block explorer using
+    the BEYE contract address. No wallet connection is required to read contract
+    state.
+  </Accordion>
+</AccordionGroup>

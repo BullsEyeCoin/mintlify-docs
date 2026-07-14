@@ -1,0 +1,85 @@
+---
+title: "Bulls Eye (BEYE) Tax Structure and Hard Cap Rules"
+sidebarTitle: "Taxes"
+description: "Complete breakdown of Bulls Eye buy and sell taxes, how the 4%/1% buy split funds the jackpot and vault, and the 10% smart contract hard cap."
+---
+
+Bulls Eye (BEYE) applies a simple, symmetric tax on buys and sells — 5% on each side. The buy tax is not a flat fee that disappears into a wallet: it is split between jackpot funding and vault infrastructure, meaning every qualifying purchase directly fuels the prize pool you are competing for. This page covers the full tax breakdown, what each portion funds, how the owner can adjust rates within the hard cap, and why sells do not earn you a jackpot entry.
+
+## Tax Breakdown at a Glance
+
+| Transaction | Total Tax | Jackpot Funding | Vault Funding | Jackpot Entry? |
+|---|---|---|---|---|
+| **Buy** | 5% | 4% | 1% | ✅ Yes (if ≥ 0.01 ETH) |
+| **Sell** | 5% | — | — | ❌ No |
+
+## Buy Tax: 5% Total, Split Two Ways
+
+When you buy BEYE, the contract automatically routes your 5% buy tax into two destinations:
+
+### 4% — Jackpot Funding
+
+The largest portion of the buy tax flows directly into the jackpot vault. This is the capital that winners receive. Every qualifying buy you make grows the prize pool in real time — there is no separate funding mechanism, no team top-ups, and no scheduled injections. The jackpot is self-sustaining purely from buy activity.
+
+Because the public jackpot is always 50% of the vault balance, this 4% compounds: as more people buy, the vault grows, the jackpot grows, and the draw becomes more attractive, which drives more buying. The loop is designed to accelerate on its own.
+
+### 1% — Vault Infrastructure
+
+The remaining 1% of the buy tax funds the vault infrastructure that keeps the game running. This covers the operational costs of maintaining the jackpot mechanism — including Chainlink VRF fees required to generate verifiable randomness for each draw. Without this allocation, the protocol would need to draw from the prize pool itself to pay for randomness, which would erode the jackpot over time.
+
+<Info>
+The 1% vault funding is what makes the jackpot sustainable at scale. As draw volume increases, Chainlink VRF costs increase proportionally — and the 1% allocation scales with buy volume to cover those costs automatically.
+</Info>
+
+## Sell Tax: 5% Flat
+
+When you sell BEYE, the contract collects a flat **5% sell tax**. Unlike the buy tax, the sell tax is not split into jackpot and vault portions — it is a single protocol fee.
+
+Critically, selling does **not** enter you into a jackpot draw. The sell tax contributes to the protocol but does not earn you any shot at the prize pool.
+
+<Note>
+Sells pay tax but do not play. If you want a chance at the jackpot, you need to buy — and your buy needs to meet the qualifying floor of 0.01 ETH.
+</Note>
+
+## The 10% Hard Cap
+
+Both the buy tax and the sell tax are governed by a **hard cap of 10%**, enforced at the smart contract level.
+
+<Note>
+The 10% cap is a contract-enforced ceiling. The owner cannot set either tax above 10% — not temporarily, not with an upgrade, not under any circumstances. The cap is permanent and cannot be removed or bypassed.
+</Note>
+
+This means you can always verify, on-chain, that the maximum possible tax you will ever pay is 10% on a buy and 10% on a sell. There is no administrative override.
+
+## Owner Adjustability: Within the Cap
+
+The owner can adjust both the buy tax and the sell tax at any time, subject to the 10% hard cap. Current rates are 5% on each side, but the owner has the flexibility to move these rates up or down within the permitted range.
+
+Reasons the owner might adjust taxes include:
+
+- **Market conditions** — If ETH price has moved significantly, the effective dollar value of the 5% tax may need recalibrating to keep buys accessible and the jackpot competitive.
+- **Game balancing** — If the jackpot is being hit too frequently due to heavy buy volume, a modest tax increase could slow vault depletion. If the vault is growing too slowly to attract players, a tax reduction could lower the barrier to entry.
+- **Competitive positioning** — Tax rates can be adjusted to remain competitive with similar tokens on Robinhood Chain without compromising the jackpot model.
+
+<Tip>
+Any tax change will be announced publicly before it takes effect. You can also monitor the current tax rate directly on the contract at any time — the rates are readable on-chain.
+</Tip>
+
+## Buy Tax Split Adjustability
+
+The **split** between the 4% jackpot portion and the 1% vault portion within the buy tax can also be tuned by the owner as the game evolves. For example, if Chainlink VRF costs increase significantly, the vault funding percentage might be raised slightly to cover those costs without touching the overall tax rate.
+
+Any rebalancing of the buy tax split will be communicated to the community and reflected in contract state, which is publicly readable.
+
+## Full Tax Reference
+
+| Parameter | Current Value | Hard Cap | Adjustable? |
+|---|---|---|---|
+| Buy tax (total) | 5% | 10% | ✅ Yes, within cap |
+| — Jackpot split | 4% | — | ✅ Yes, within buy tax |
+| — Vault split | 1% | — | ✅ Yes, within buy tax |
+| Sell tax | 5% | 10% | ✅ Yes, within cap |
+| Qualifying buy floor | 0.01 ETH | — | ✅ Yes, owner-adjustable |
+| Jackpot = vault % | 50% | — | Fixed |
+
+For a deeper explanation of how the jackpot uses the accumulated vault balance, see the [Jackpot Mechanics](/jackpot-mechanics) page. For the full token supply and allocation context, see the [Tokenomics](/tokenomics) page.

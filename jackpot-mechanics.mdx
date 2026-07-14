@@ -1,0 +1,123 @@
+---
+title: "Bulls Eye Jackpot Mechanics: How Every Buy Gets a Shot"
+sidebarTitle: "Jackpot Mechanics"
+description: "How Bulls Eye funds, sizes, and awards jackpots — covering weighted odds, Chainlink VRF randomness, the 50% vault rule, and instant ETH payouts."
+---
+
+Bulls Eye (BEYE) is built around a single, repeating game: every qualifying buy on Robinhood Chain automatically enters a jackpot draw, randomness is resolved on-chain, and the winner receives native ETH directly to their wallet — instantly, with no claim step required. This page explains every part of that loop in detail: how the vault fills up, how the jackpot size is calculated, how odds scale with buy size, how randomness is sourced, and why the game can keep running forever without the vault ever hitting zero.
+
+## How the Jackpot Is Funded
+
+Every time someone buys BEYE and qualifies for a draw, the **5% buy tax** is collected and split two ways:
+
+| Destination | Percentage | Purpose |
+|---|---|---|
+| **Jackpot funding** | 4% | Accumulates in the vault as prize capital |
+| **Vault infrastructure** | 1% | Sustains game operations and infrastructure costs |
+
+The 4% jackpot cut means the vault grows with every single qualifying buy. The more trading activity BEYE sees, the faster the vault builds, and the larger each jackpot becomes. You don't need a separate deposit or manual funding — the game funds itself from normal buying activity.
+
+<Info>
+Sells also pay a 5% tax, but that tax does **not** fund the jackpot and does **not** enter the seller into a draw. Only buys fuel the game.
+</Info>
+
+## The 50% Vault Rule
+
+The jackpot you compete for is never the entire vault. At any given moment, the **public jackpot equals exactly 50% of the current vault balance**.
+
+This rule is the sustainability engine of Bulls Eye:
+
+- **Before a win:** The vault holds, say, 10 ETH. The jackpot is 5 ETH.
+- **After a win:** The winner receives 5 ETH. The vault now holds 5 ETH.
+- **Next buy:** The 4% jackpot tax from that buy adds to the 5 ETH remaining. The vault grows again immediately.
+
+<Note>
+Because half the vault always stays behind after a payout, the game **never goes dark**. There is always a jackpot, and it always has a meaningful balance to compete for.
+</Note>
+
+This is a deliberate design choice. A jackpot that pays out 100% of the vault would go to zero on every win and need to rebuild from scratch. The 50% rule means winners are still paid generously, but the pot retains momentum and the game stays interesting for buyers who come in right after a win.
+
+## Why Only Buys Qualify
+
+Sells do not trigger jackpot entries. This is intentional and serves the health of the game in two ways:
+
+1. **Directional integrity** — The jackpot rewards participants who are putting capital into the ecosystem, not those who are taking it out. Buys grow the vault; sells do not, so only buys earn the right to compete.
+2. **Vault stability** — If sells could trigger entries, a holder could sell their entire position, receive a draw, and drain value from the protocol simultaneously. Limiting entries to buys aligns the game incentive with positive price action.
+
+<Info>
+You pay a 5% sell tax when you exit, but that tax is separate from the jackpot mechanism. Sells contribute to the protocol but do not enter you into a draw.
+</Info>
+
+## The Qualifying Buy Floor
+
+Not every buy qualifies for a jackpot draw. There is a **minimum qualifying buy of 0.01 ETH** — transactions below this threshold pay the buy tax but do not receive a draw entry.
+
+The floor exists for two reasons:
+
+- **Spam prevention** — Without a floor, a bad actor could attempt to game the odds with thousands of micro-transactions at minimal cost, creating noise and degrading the experience for legitimate participants.
+- **Meaningful prize pool growth** — A floor ensures that every draw is accompanied by a buy large enough to meaningfully contribute to vault growth.
+
+<Note>
+The qualifying floor is owner-adjustable. If market conditions shift — for example, if ETH price moves significantly — the owner can raise or lower the floor to keep the game accessible and balanced. The floor will always be communicated publicly.
+</Note>
+
+## Weighted Odds: Bigger Buys, Better Chances
+
+Not all qualifying buys have the same odds. Bulls Eye uses **weighted probability** — your likelihood of winning scales with the size of your buy relative to the minimum floor.
+
+Here is how to think about it:
+
+- A buy at exactly 0.01 ETH (the floor) receives baseline odds.
+- A buy at 0.05 ETH receives meaningfully heavier odds than the floor buyer.
+- A buy at 0.5 ETH receives substantially heavier odds still.
+
+The larger your buy, the more "weight" your entry carries in that draw. This is not a lottery where a $1 ticket and a $1,000 ticket have identical chances — Bulls Eye rewards conviction.
+
+<Tip>
+If you are serious about winning, size matters. A larger buy doesn't just mean more BEYE tokens — it also earns you a significantly better shot at the jackpot in that same transaction.
+</Tip>
+
+The odds curve can be tuned by the owner if the jackpot is being hit too frequently (farming) or not frequently enough (stagnation). The goal is always the same: winners happen regularly enough to keep the game exciting, but infrequently enough that the vault has time to grow and attract attention.
+
+## Chainlink VRF: Provably Fair Randomness
+
+Every jackpot draw is resolved using **Chainlink Verifiable Random Function (VRF)** — the industry standard for tamper-proof, on-chain randomness.
+
+Here is what that means for you:
+
+- **No one can predict the outcome** — not the BEYE team, not a miner, not a bot. The randomness is generated off-chain by Chainlink's oracle network and verified on-chain before the result is used.
+- **No one can manipulate the outcome** — the VRF proof is cryptographically verified. Any attempt to tamper with the result would be immediately detectable and rejected by the contract.
+- **Every draw is publicly auditable** — the Chainlink VRF request ID, the random value returned, and the resulting winner address are all visible on-chain. You can verify any draw independently.
+
+<Info>
+Chainlink VRF is used by some of the largest on-chain gaming and NFT projects in the industry. It is the gold standard for smart contract randomness and eliminates the need to trust any single party with the draw outcome.
+</Info>
+
+## Instant ETH Payout to Your Wallet
+
+When your buy wins, **you don't do anything**. There is no claim page, no pending reward, no withdrawal transaction required.
+
+The contract resolves the draw, confirms the winner via Chainlink VRF, and sends **native ETH directly to your wallet** in the same flow. The payout is automatic and immediate.
+
+- Winnings land in your wallet without any action on your part.
+- You receive native ETH — not BEYE, not a wrapped token.
+- The transaction is fully visible on-chain and verifiable by anyone.
+
+<Tip>
+Keep an eye on your wallet after a qualifying buy. If you won, you'll see the ETH arrive shortly after the VRF response is confirmed on-chain — no need to check a dashboard or submit a claim.
+</Tip>
+
+## The Full Draw Loop
+
+To bring it all together, here is the complete sequence for every qualifying buy:
+
+1. You buy BEYE on Robinhood Chain.
+2. The contract checks whether your buy meets the 0.01 ETH qualifying floor.
+3. If it qualifies, your entry weight is calculated based on buy size.
+4. The contract requests randomness from Chainlink VRF.
+5. Chainlink returns a verifiable random value and the contract determines a winner.
+6. If you win, native ETH equal to 50% of the vault is sent to your wallet instantly.
+7. If you don't win, the vault continues accumulating from subsequent buys.
+8. The next qualifying buy starts a new draw.
+
+Every step is on-chain. Every step is verifiable. The game runs continuously as long as BEYE is being traded.

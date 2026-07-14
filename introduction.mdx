@@ -1,0 +1,71 @@
+---
+title: "Bulls Eye (BEYE): The Buy-to-Play Jackpot Token"
+sidebarTitle: "Introduction"
+description: "Bulls Eye is a jackpot token on Robinhood Chain where every qualifying buy automatically enters a live on-chain draw, paying winners instantly in native ETH."
+---
+
+Bulls Eye (BEYE) is a buy-to-play jackpot token built on Robinhood Chain. This page introduces what Bulls Eye is, how the jackpot loop works at a high level, what the key token statistics are, and why the design is different from standard tax tokens — giving you everything you need before you dive into the mechanics or make your first buy.
+
+## What Is Bulls Eye?
+
+Bulls Eye flips the script on the typical tax token. Instead of quietly routing fees to a wallet you can never trace, every qualifying buy automatically enters you into a live jackpot draw powered by Chainlink VRF. If your number comes up, the contract pays you native ETH — no claims, no bridging, no waiting. The payout goes straight to the wallet that bought.
+
+The result is a token where the action is always visible. The jackpot balance is on-chain. The draw is on-chain. The payout is on-chain. Anyone can verify any of it at any time.
+
+## The Jackpot Loop
+
+The core mechanic is a continuous four-step loop that starts the moment you buy:
+
+1. **Buy BEYE** — Any purchase of BEYE on Robinhood Chain initiates the loop.
+2. **Qualify** — If your buy is worth at least 0.01 ETH, it clears the qualifying floor and earns a shot at the jackpot. Buys below the floor pay tax but receive no draw.
+3. **Weighted draw** — Chainlink VRF resolves a provably fair random draw. Your odds scale with the size of your buy — bigger conviction means better chances.
+4. **ETH payout** — If you win, the contract immediately sends 50% of the vault balance to your wallet in native ETH. No action required on your part.
+
+Every qualifying buy is its own independent draw. Sells pay tax but never trigger a draw, which keeps the jackpot funded and the game moving forward.
+
+## Key Stats
+
+| Property | Value |
+|---|---|
+| Token name | Bulls Eye |
+| Ticker | BEYE |
+| Chain | Robinhood Chain |
+| Total supply | 1,000,000,000 |
+| Buy tax | 5% (4% jackpot + 1% vault) |
+| Sell tax | 5% |
+| Qualifying buy floor | 0.01 ETH minimum |
+| Jackpot size | Always 50% of vault balance |
+| Randomness | Chainlink VRF |
+| LP status | Locked at launch |
+| Team allocation | Locked at launch |
+
+## Why Bulls Eye Is Different
+
+**Transparent by design.** Most tax tokens leave you guessing where your 5% went. With Bulls Eye, every tax dollar has a publicly auditable destination — jackpot funding or vault reserves — and every draw result is recorded on-chain.
+
+**Sustainable 50% vault model.** The jackpot is always exactly 50% of the vault balance. That means after every win, half the vault is still standing. The game never dies from a single lucky shot, and the vault has room to grow between wins.
+
+**Provably fair draws.** Chainlink VRF generates verifiable randomness that neither the team nor any external actor can manipulate. Every draw result can be checked against the VRF proof on-chain.
+
+**Instant ETH payouts.** Winners receive native ETH automatically. There is no claim UI, no staking portal, no unlock period. The contract pays out the moment the draw resolves.
+
+**Conviction rewarded.** Weighted odds mean that buyers who commit more get meaningfully better chances — not a lottery where a 0.01 ETH buy competes equally with a 5 ETH buy.
+
+---
+
+## Explore Bulls Eye
+
+<CardGroup cols={2}>
+  <Card title="How It Works" icon="gears" href="/how-it-works">
+    A full mechanical walkthrough — qualifying buys, weighted odds, Chainlink VRF, the 50% vault rule, and what you can verify on-chain.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up your wallet, get ETH on Robinhood Chain, buy BEYE, and take your first shot in minutes.
+  </Card>
+  <Card title="Tokenomics" icon="chart-pie" href="/tokenomics">
+    Full breakdown of supply, tax allocation, vault mechanics, and how the numbers keep the game alive long-term.
+  </Card>
+  <Card title="FAQ" icon="circle-question" href="/faq">
+    Answers to the most common questions about qualifying buys, odds, payouts, taxes, and more.
+  </Card>
+</CardGroup>

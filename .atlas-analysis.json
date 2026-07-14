@@ -1,0 +1,65 @@
+{
+  "projectType": "saas",
+  "projectName": "Bulls Eye",
+  "projectDescription": "Bulls Eye (BEYE) is a buy-to-play jackpot token on Robinhood Chain where qualifying buys earn weighted odds at a live on-chain ETH jackpot paid instantly to winning wallets.",
+  "theme": "almond",
+  "primaryColor": "#7CFF00",
+  "lightColor": "#7CFF00",
+  "darkColor": "#7CFF00",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": [
+          "introduction",
+          "how-it-works",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Token",
+        "pages": [
+          "tokenomics",
+          "jackpot-mechanics",
+          "taxes"
+        ]
+      },
+      {
+        "group": "Trust & Safety",
+        "pages": [
+          "security",
+          "on-chain-verification",
+          "telegram"
+        ]
+      },
+      {
+        "group": "Support",
+        "pages": [
+          "faq"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Buy-to-play jackpot: every qualifying buy takes a shot at a live on-chain ETH jackpot",
+    "Weighted odds: larger buys receive proportionally higher jackpot odds",
+    "Chainlink VRF: provably fair randomness for every draw",
+    "Instant ETH payouts: winners receive native ETH directly to their buying wallet",
+    "Half-vault jackpot: only 50% of the vault is live jackpot at any time, keeping the game sustainable",
+    "On-chain transparency: buys, draws, payouts, and vault state are all publicly verifiable",
+    "Telegram bot: real-time feed of shots taken, winners, and jackpot size with on-chain verification links",
+    "Tax caps: buy and sell taxes hard-capped at 10%, current rate is 5% each",
+    "Locked LP and team allocation at launch"
+  ],
+  "publicApiSurface": [
+    "Token: BEYE on Robinhood Chain",
+    "Buy tax: 5% (4% jackpot, 1% vault)",
+    "Sell tax: 5%",
+    "Qualifying buy floor: 0.01 ETH minimum",
+    "Jackpot size: always 50% of vault balance",
+    "Chainlink VRF draw per qualifying buy",
+    "Payout: native ETH to winning buyer wallet",
+    "Owner controls: tax rate, qualifying floor, odds settings (all capped/time-locked)",
+    "Telegram bot: qualifying buy results, winner announcements, jackpot reminders, on-chain links"
+  ]
+}

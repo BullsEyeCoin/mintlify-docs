@@ -1,0 +1,56 @@
+---
+title: "Bulls Eye (BEYE) Tokenomics & Supply Breakdown"
+sidebarTitle: "Tokenomics"
+description: "Full token economics for Bulls Eye (BEYE) on Robinhood Chain — supply, allocation, launch policy, and how taxes feed the jackpot."
+---
+
+Bulls Eye (BEYE) is a buy-to-play jackpot token on Robinhood Chain with a fixed supply of one billion tokens. This page covers everything about how that supply is distributed, what locks are in place at launch, and how the tax structure connects to the jackpot game that makes BEYE unique. There are no hidden allocations, no vesting cliffs designed to obscure team exposure, and no mystery buckets — just a straightforward split designed to keep liquidity deep, the team accountable, and the jackpot funded from day one.
+
+## Token Identity
+
+| Field | Value |
+|---|---|
+| **Name** | Bulls Eye |
+| **Ticker** | BEYE |
+| **Chain** | Robinhood Chain |
+| **Total Supply** | 1,000,000,000 BEYE |
+
+## Allocation Breakdown
+
+The entire one-billion-token supply is allocated at launch with no additional minting possible. Every category and its percentage is fixed in the contract.
+
+| Allocation | Share | Tokens | Purpose |
+|---|---|---|---|
+| **Liquidity** | 80% | 800,000,000 | DEX liquidity pool at launch |
+| **Team** | 10% | 100,000,000 | Core contributors, locked at launch |
+| **Marketing** | 5% | 50,000,000 | Growth, partnerships, community |
+| **Treasury** | 5% | 50,000,000 | Protocol reserve and future development |
+
+The dominant allocation to liquidity — 80% of total supply — means the pool starts deep, reducing slippage for early buyers and making the market healthier from the first trade.
+
+## Launch Policy
+
+<Note>
+Both the liquidity pool and the team allocation are locked at launch. Neither can be pulled or dumped into the market during the locking period.
+</Note>
+
+- **LP locked** — The liquidity pool tokens are locked at launch, protecting buyers against rug pulls and ensuring the trading pair remains stable.
+- **Team allocation locked** — The 10% team share is locked at launch, aligning team incentives with long-term token performance rather than early exits.
+
+These locks are publicly verifiable on-chain. You can check the lock status at any time through the contract or a supported lock explorer.
+
+## Tax Overview
+
+BEYE applies a **5% buy tax** and a **5% sell tax**. The buy tax is split to directly fund the jackpot mechanic — 4% flows to jackpot funding and 1% flows to the vault that sustains game infrastructure.
+
+Both taxes are owner-adjustable within a **hard cap of 10%** — the smart contract enforces this ceiling and it cannot be overridden. For a full breakdown of how each tax percentage is allocated and what it funds, see the [Taxes](/taxes) page.
+
+## Jackpot Funding Model
+
+Every qualifying buy automatically routes 4% of the transaction value toward the jackpot and 1% toward the vault. The public jackpot at any moment is always **50% of the vault balance** — meaning there is always fuel left in the vault after a winner is paid out, and the game never goes dark.
+
+Jackpot entries are weighted by buy size: larger buys earn heavier odds, rewarding conviction. Randomness is resolved by Chainlink VRF, making every draw provably fair and tamper-proof. For a full explanation of how draws work, odds are calculated, and winners are paid, see the [Jackpot Mechanics](/jackpot-mechanics) page.
+
+<Tip>
+Because the jackpot is always 50% of the vault — not 100% — every win is sustainable. The vault keeps growing with each buy, and the game stays alive indefinitely.
+</Tip>

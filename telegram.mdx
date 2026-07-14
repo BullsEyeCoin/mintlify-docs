@@ -1,0 +1,132 @@
+---
+title: "Bulls Eye Telegram Bot: Live Jackpot Scoreboard"
+sidebarTitle: "Telegram"
+description: "How the Bulls Eye Telegram bot works, what its messages mean, and how to verify any post directly on Robinhood Chain with a single block explorer lookup."
+---
+
+The Bulls Eye Telegram group is where the game becomes visible in real time. Every qualifying buy, every jackpot outcome, and every winner gets posted to the group as it happens on-chain. This page explains what the bot posts, how to read those messages, and — critically — how to verify anything you see in the group directly on Robinhood Chain without relying on the bot's word.
+
+<Note>
+  The Telegram bot is a scoreboard, not a source of truth. It reads on-chain
+  events and presents them in a readable format. The blockchain is always the
+  authoritative record. If you ever want to confirm what the bot posted, the
+  block explorer has the final answer.
+</Note>
+
+---
+
+## What the Bot Posts
+
+The bot monitors Bulls Eye contract events on Robinhood Chain and automatically posts to the group when something happens. Here is what you'll see:
+
+### Qualifying Buy Results
+
+Every buy at or above the 0.01 ETH qualifying floor triggers a jackpot draw. The bot posts the outcome of that draw shortly after the block is confirmed. A qualifying buy result post typically includes:
+
+- The buyer's wallet address (or a shortened version of it)
+- The size of the buy in ETH
+- Whether the draw was a **hit** (jackpot won) or a **miss** (no win this draw)
+- The current jackpot size after the draw
+- A link to the transaction on the Robinhood Chain block explorer
+
+### Winner Highlights
+
+When a jackpot is won, the bot posts a dedicated winner announcement. This includes the winner's wallet address, the ETH amount they received, and a direct link to the payout transaction on-chain. Winners receive native ETH — not BEYE tokens — sent instantly to their wallet at the moment the Chainlink VRF randomness is fulfilled.
+
+### Jackpot Reminder Messages
+
+The bot also posts periodic reminders that are not tied to a specific draw. These reminders keep the group informed about the current state of the game and include:
+
+- The **live jackpot size** (always 50% of the vault balance at that moment)
+- Links to buy BEYE
+- Links to the price chart
+- A summary of how the jackpot game works for anyone new to the group
+
+---
+
+## How to Read Bot Messages
+
+### A Qualifying Buy Post (Miss)
+
+When a buy qualifies but doesn't win, you'll see something like:
+
+> 🎯 **Shot Taken** — 0x1a2b...3c4d  
+> Buy size: 0.05 ETH  
+> Result: **Miss** — better luck next shot  
+> Live jackpot: 1.24 ETH  
+> 🔍 Verify on-chain → [tx link]
+
+This tells you the buyer entered the draw, the random outcome did not cross the win threshold for their buy size, and the jackpot remains in the vault for the next attempt.
+
+### A Qualifying Buy Post (Hit)
+
+When a buy wins, the post is notably different:
+
+> 🏆 **JACKPOT HIT** — 0x1a2b...3c4d  
+> Buy size: 0.10 ETH  
+> Won: **1.24 ETH** sent to wallet  
+> 🔍 Verify on-chain → [tx link]
+
+The ETH is already in the winner's wallet by the time this posts — payouts happen in the same transaction as the draw resolution.
+
+### A Reminder Post
+
+Reminder posts are not tied to a specific draw. They look like:
+
+> 💰 **Live Jackpot: 2.10 ETH**  
+> Every qualifying buy takes a shot. Bigger buys = better odds.  
+> 📈 Chart → [link] | 🛒 Buy → [link]
+
+These are informational. The jackpot figure reflects the vault state at the time the bot posted it — check the contract directly for the exact current amount.
+
+<Note>
+  Reminder post jackpot figures may be a few seconds out of date depending on
+  bot timing. For the exact live jackpot amount, read the vault contract state
+  directly on the block explorer using the public view function — no wallet
+  needed.
+</Note>
+
+---
+
+## Verifying Any Bot Post On-Chain
+
+Every result post includes a transaction link. Here is how to use it:
+
+<Steps>
+  <Step title="Click the verification link in the bot post">
+    Each qualifying buy result and winner announcement includes a direct link to
+    the relevant transaction on the Robinhood Chain block explorer. Click it to
+    open the transaction.
+  </Step>
+
+  <Step title="Read the transaction logs">
+    In the transaction detail view, expand the event logs. You'll see the jackpot
+    draw request, the Chainlink VRF fulfillment, the draw outcome, and — for
+    winners — the outbound ETH transfer to the winning wallet.
+  </Step>
+
+  <Step title="Confirm the amounts match">
+    Cross-check the ETH amounts shown in the logs against what the bot posted.
+    The buy size, the jackpot amount at the time of the draw, and the payout (if
+    any) should all match the on-chain data exactly.
+  </Step>
+
+  <Step title="Verify a reminder post jackpot figure">
+    For reminder posts, navigate to the BEYE vault contract on the block explorer
+    and call the public view function for the vault balance. The live jackpot is
+    always 50% of that figure. You don't need to connect a wallet to read it.
+  </Step>
+</Steps>
+
+---
+
+## The Bot vs. The Chain: Summary
+
+| | Telegram Bot | Robinhood Chain |
+|---|---|---|
+| **What it shows** | Readable summary of events | Raw transaction data and contract state |
+| **When it updates** | Shortly after block confirmation | Immediately on confirmation |
+| **Can it be wrong?** | Possible if delayed or restarted | No — it's the primary record |
+| **How to access** | Join the Telegram group | Block explorer, no account needed |
+
+The bot makes the game social and easy to follow. The chain makes the game honest. Use both — but when accuracy matters, go to the chain.

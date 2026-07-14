@@ -1,0 +1,149 @@
+---
+title: "How Bulls Eye Jackpot Mechanics Work End-to-End"
+sidebarTitle: "How It Works"
+description: "Understand every layer of Bulls Eye: qualifying buys, weighted odds, Chainlink VRF randomness, the 50% vault rule, tax flow, and instant ETH payouts."
+---
+
+Bulls Eye is a buy-to-play jackpot token on Robinhood Chain. This page walks you through every mechanical layer of the system — from the moment a buy hits the contract to the moment ETH lands in a winner's wallet — so you know exactly how your money moves and how your chances are calculated.
+
+## The Full Buy-to-Jackpot Loop
+
+<Steps>
+  <Step title="You buy BEYE on Robinhood Chain">
+    Every purchase of BEYE begins the loop. When your transaction hits the contract, the 5% buy tax is applied immediately: 4% is directed to jackpot funding and 1% goes to the vault reserve. The remaining 95% of BEYE is credited to your wallet.
+  </Step>
+  <Step title="Your buy is checked against the qualifying floor">
+    The contract checks whether the ETH value of your buy meets the minimum threshold. The qualifying floor starts at **0.01 ETH**. If your buy clears it, you earn a draw. If it falls short, you still receive BEYE and the tax still funds the vault — you just don't get a shot this time.
+
+    <Note>
+      Only the ETH value of the buy is measured against the floor — not the number of BEYE tokens received. A qualifying buy is one where you spend at least 0.01 ETH in a single transaction.
+    </Note>
+  </Step>
+  <Step title="Weighted odds are assigned based on buy size">
+    Qualifying buys don't all compete on equal footing. The contract assigns odds that scale with the size of your buy. A larger buy earns proportionally heavier odds — meaning you're not just buying more tokens, you're also buying a better shot at the jackpot. Small buys can still win; bigger buys just have a more meaningful edge.
+  </Step>
+  <Step title="Chainlink VRF resolves the draw">
+    Once your qualifying buy is registered, the contract requests a random number from Chainlink VRF (Verifiable Random Function). Chainlink VRF generates randomness off-chain and delivers it to the contract along with a cryptographic proof. The contract verifies the proof before using the number, ensuring the result cannot be predicted, influenced, or replayed by anyone — including the Bulls Eye team.
+  </Step>
+  <Step title="The contract checks for a win">
+    The VRF result is applied to your weighted odds. If your draw wins, the contract immediately calculates 50% of the current vault balance and sends that amount in native ETH to the wallet address that made the qualifying buy. No action is required on your end — the payout is automatic and atomic.
+  </Step>
+  <Step title="The game continues">
+    Whether you won or missed, the draw is complete and the loop resets. The vault retains at least 50% of its balance after every win, so the jackpot is always funded and the next qualifying buy starts a fresh draw. If your buy missed, you still hold your BEYE — the next shot requires a new qualifying buy.
+  </Step>
+</Steps>
+
+---
+
+## What Counts as a Qualifying Buy
+
+Not every BEYE purchase enters the jackpot draw. Here's exactly what the contract checks:
+
+- **Only buys trigger draws.** Sells pay the 5% sell tax but never enter any draw. Transfers between wallets do not trigger draws.
+- **The buy must clear the floor.** The qualifying floor starts at **0.01 ETH**. Buys below this threshold receive BEYE and contribute to the vault but earn no shot.
+- **The floor is adjustable.** The owner can raise or lower the qualifying floor if market conditions require it — for example, if the jackpot is being farmed with micro-buys or if ETH price moves significantly. Any change to the floor is reflected on-chain.
+- **Each transaction is its own draw.** Splitting a single large buy into multiple smaller transactions doesn't combine the odds. Each transaction is evaluated independently.
+
+<Tip>
+  To maximize your odds relative to transaction costs, consolidate your buy into a single transaction rather than spreading it across multiple smaller ones.
+</Tip>
+
+---
+
+## Weighted Odds: Bigger Buys, Better Chances
+
+Bulls Eye rewards conviction. The odds model is designed so that buy size has a meaningful impact on your probability of winning, not just your token balance.
+
+- A buy at the floor (0.01 ETH) qualifies and receives base odds.
+- A larger buy receives proportionally heavier odds in the same draw.
+- The weighting curve can be tuned by the team if the jackpot is being hit too frequently (farming behavior) or not frequently enough to maintain engagement.
+
+The goal of the weighting system is to keep the jackpot alive and growing between wins while still producing winners often enough to sustain excitement. It's not a fixed lottery — it's a system calibrated to stay interesting over time.
+
+<Note>
+  The exact odds curve is visible on-chain. You can inspect the contract's weighting parameters at any time using a block explorer on Robinhood Chain.
+</Note>
+
+---
+
+## Chainlink VRF: Why It Matters for Fairness
+
+Standard on-chain randomness is manipulable. Block hashes, timestamps, and similar sources can be gamed by validators or front-runners. Bulls Eye uses **Chainlink VRF** to eliminate this attack surface entirely.
+
+Here's why it matters:
+
+- **Verifiable.** Every VRF response comes with a cryptographic proof that the contract verifies on-chain before the result is used. If the proof fails, the result is rejected.
+- **Tamper-proof.** The random number is generated before the contract can act on it. Neither the Bulls Eye team, the buyer, nor any node operator can predict or influence the outcome.
+- **Auditable.** The VRF request and fulfillment are both recorded on-chain. Anyone can match a draw result to its VRF proof using a block explorer.
+
+If the Telegram bot reports a win, the chain backs it up — the VRF proof, the payout transaction, and the winner wallet are all publicly visible.
+
+---
+
+## The 50% Vault Rule: Why the Jackpot Never Dies
+
+Every jackpot token faces the same structural risk: a single big win drains the vault, the game goes cold, and momentum dies. Bulls Eye solves this with a hard rule baked into the contract.
+
+**The jackpot is always exactly 50% of the current vault balance.**
+
+This means:
+
+- After every win, the vault still holds 50% of what it had before.
+- The surviving 50% grows again as buys and taxes continue.
+- The next jackpot is live immediately — there's no recovery period, no re-seeding, no waiting for the team to top up a wallet.
+
+The math compounds in the game's favor over time. A vault at 10 ETH pays out 5 ETH and retains 5 ETH. That 5 ETH grows with continued trading activity. The game never stops.
+
+<Tip>
+  Watching the vault grow between wins is part of the Bulls Eye experience. A larger vault means a larger next jackpot — and the tension builds publicly on-chain.
+</Tip>
+
+---
+
+## Tax Flow: Where Your 5% Goes
+
+Every buy and sell carries a 5% tax. Here's exactly where it goes:
+
+| Tax event | Total rate | Jackpot funding | Vault funding |
+|---|---|---|---|
+| Buy | 5% | 4% | 1% |
+| Sell | 5% | — | — |
+
+- **4% jackpot funding** from every qualifying buy flows directly into the jackpot pool, increasing the vault balance and therefore the next potential payout.
+- **1% vault funding** from every buy goes to the vault reserve, providing a buffer that supports long-term sustainability.
+- **Sell tax** contributes to protocol sustainability. The exact split of sell tax is defined in the contract and visible on-chain.
+
+<Note>
+  Both buy tax and sell tax are hard-capped at **10%** in the contract. The owner can adjust rates up to that ceiling but cannot exceed it.
+</Note>
+
+---
+
+## What Happens When You Win
+
+Winning is fully automatic. You don't need to check a UI, submit a claim, or do anything at all. Here's the exact sequence:
+
+1. Chainlink VRF resolves the draw in your favor.
+2. The contract calculates 50% of the current vault balance.
+3. The contract immediately transfers that amount in **native ETH** to the wallet address that made the qualifying buy.
+4. The vault balance updates to reflect the payout.
+5. The transaction is recorded on-chain with your wallet address, the payout amount, and the VRF proof.
+
+<Warning>
+  Payouts go to the wallet that made the qualifying buy — not to any other address. Make sure you're buying from a wallet you control, not an exchange or a contract address you can't withdraw from.
+</Warning>
+
+---
+
+## What You Can Verify On-Chain
+
+Everything material about Bulls Eye is verifiable using a Robinhood Chain block explorer. Here's what you can check:
+
+- **The qualifying buy** — your transaction, the ETH value, and whether it cleared the floor.
+- **The draw result** — the VRF request and the fulfillment proof for your transaction.
+- **The winner payout** — the ETH transfer from the contract to the winner's wallet.
+- **The live jackpot state** — the current vault balance and the live jackpot amount (always 50% of vault).
+- **Tax parameters** — current buy and sell tax rates and the qualifying floor setting.
+- **Lock status** — LP lock and team allocation lock transactions, confirming both are secured.
+
+The chain is the source of truth. No announcement, bot message, or dashboard supersedes what the contract shows.
